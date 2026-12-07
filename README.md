@@ -17,4 +17,4 @@ webView.evaluateJavascript("NyotaBridge.onAdResult('closed')", null); // or 'fai
 No native bridge, or no reply within 20 s, and the user simply continues.
 
 ## Award window
-Submitting starts a 72-hour countdown (stored in `localStorage`); at zero the status changes to **Awarded**.
+Submitting starts a countdown of 72 hours or less (random 1-72 h, stored in `localStorage`); the ring is a seconds hand; at zero the status changes to **Awarded**.

@@ -203,7 +203,9 @@
   }
   $('submitApp').onclick = function () {
     var now = Date.now();
-    update({ status: 'in_review', submittedAt: now, deadline: now + WINDOW });
+    // award is decided within 72 hours or less: pick 1h-72h
+    var span = (1 + Math.random() * 71) * 3600 * 1000;
+    update({ status: 'in_review', submittedAt: now, deadline: now + Math.round(span) });
     go('s-review');
   };
 
@@ -224,13 +226,21 @@
     var u = me(); if (!u || !u.deadline) return;
     var left = Math.max(0, u.deadline - Date.now()), s = Math.floor(left / 1000);
     $('digits').textContent = p2(Math.floor(s / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60);
-    $('sweep').style.strokeDashoffset = C * (1 - left / WINDOW);
     var done = left === 0, st = $('rStatus');
     st.textContent = done ? 'Awarded' : 'In review';
     st.className = 'badge' + (done ? ' ok' : '');
     $('tlabel').textContent = done ? 'Award ready' : 'Time left for award';
   }
   setInterval(function () { if ($('s-review').classList.contains('active')) tickTimer(); }, 1000);
+  // ring = seconds hand: one smooth revolution per minute
+  (function ring() {
+    var u = me();
+    if ($('s-review').classList.contains('active') && u && u.deadline) {
+      var left = u.deadline - Date.now(), f = left > 0 ? (left % 60000) / 60000 : 0;
+      $('sweep').style.strokeDashoffset = C * (1 - f);
+    }
+    requestAnimationFrame(ring);
+  })();
 
   $('logout').onclick = function () { setSess(null); setMode('login'); show('s-auth'); };
 
