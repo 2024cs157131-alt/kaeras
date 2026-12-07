@@ -219,6 +219,10 @@
   var C = 2 * Math.PI * 52;
   function fillReview() {
     var u = me(); if (!u) return;
+    if (u.status === 'in_review' && !u.deadline) { // application made before the timer existed
+      var base = u.submittedAt || Date.now();
+      u = update({ deadline: base + Math.round((1 + Math.random() * 71) * 3600 * 1000) });
+    }
     var a = u.award || {};
     $('rName').textContent = u.name;
     $('rPhone').textContent = u.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
