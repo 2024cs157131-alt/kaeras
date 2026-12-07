@@ -124,6 +124,7 @@
           <p class="muted">Congratulations! You qualify for up to</p>
           <div class="giant" id="limitOut">KSh 0</div>
           <p class="muted" id="awardNote"></p>
+          <p class="note72">⏱ Your award is released within <b>72 hours</b> of submitting.</p>
           <div class="card result">
             <div class="line"><span>Requested</span><b id="reqOut"></b></div>
             <div class="line"><span>Awarded</span><b id="awOut"></b></div>
@@ -138,10 +139,10 @@
     <!-- 6. IN REVIEW -->
     <section class="screen" id="s-review">
       <h1>Application in review</h1>
-      <div class="timer" aria-label="Review countdown, time not yet assigned">
-        <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="sweep" cx="60" cy="60" r="52"/></svg>
-        <div class="digits" id="digits">--:--:--</div>
-        <div class="tlabel">Review time pending</div>
+      <div class="timer" aria-label="72 hour award countdown">
+        <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="sweep" id="sweep" cx="60" cy="60" r="52"/></svg>
+        <div class="digits" id="digits">72:00:00</div>
+        <div class="tlabel" id="tlabel">Time left for award</div>
       </div>
       <div class="card profile">
         <div class="line"><span>Name</span><b id="rName"></b></div>
@@ -150,11 +151,13 @@
         <div class="line"><span>Loan</span><b id="rLoan"></b></div>
         <div class="line"><span>Status</span><b class="badge" id="rStatus">In review</b></div>
       </div>
-      <p class="muted center-t">We'll notify you on your phone once the review is complete.</p>
+      <p class="muted center-t">Your award will be decided and released within 72 hours.</p>
       <button class="btn ghost" id="logout">Log out</button>
     </section>
   </main>
 </div>
+<div class="adwait" id="adwait" hidden><div class="spinner"><div></div><p>Loading…</p></div></div>
+<script src="bridge.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

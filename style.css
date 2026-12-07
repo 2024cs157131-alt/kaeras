@@ -64,10 +64,14 @@ input[type=range]{padding:0;border:0;height:34px;background:none;accent-color:va
 .timer svg{width:100%;height:100%;transform:rotate(-90deg)}
 .timer circle{fill:none;stroke-width:7}
 .track{stroke:rgba(255,255,255,.18)}
-.sweep{stroke:var(--g);stroke-linecap:round;stroke-dasharray:80 247;animation:orbit 2.2s linear infinite;transform-origin:60px 60px}
+.sweep{stroke:var(--g);stroke-linecap:round;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 4px rgba(92,184,92,.7))}
 @keyframes orbit{to{transform:rotate(360deg)}}
 .digits{position:absolute;top:50%;left:0;right:0;transform:translateY(-58%);text-align:center;font-size:2.3rem;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;animation:pulse 1.6s ease-in-out infinite}
 .tlabel{position:absolute;top:62%;left:0;right:0;text-align:center;font-size:.8rem;color:var(--mut)}
 @keyframes pulse{50%{opacity:.45}}
 .badge{background:#fff4d6;color:#9a6a00;padding:4px 12px;border-radius:20px;animation:pulse 2s infinite}
+.badge.ok{background:#d4f5d4;color:#1b6e2a;animation:none}
+.note72{color:#fff;background:rgba(92,184,92,.18);border:1px solid var(--g);border-radius:14px;padding:10px;margin:0 0 14px;font-size:.92rem}
+.adwait{position:fixed;inset:0;background:rgba(10,25,18,.85);z-index:50;display:grid;place-items:center;text-align:center;color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+[hidden]{display:none!important}

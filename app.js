@@ -4,6 +4,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'nyota_users', SESS = 'nyota_session';
   var ORDER = ['s-auth', 's-edu', 's-guar', 's-calc', 's-award', 's-review'];
+  var WINDOW = 72 * 3600 * 1000; // award decision window
   var RATE = 10; // flat % of principal
   var term = 3;
 
@@ -31,6 +32,14 @@
   /* ---------- navigation ---------- */
   var stepsEl = $('steps');
   ORDER.forEach(function () { stepsEl.appendChild(document.createElement('i')); });
+  var busy = false;
+  // go(): navigate after an interstitial ad (shown via the WebView bridge on button clicks)
+  function go(id) {
+    if (busy) return;
+    busy = true; $('adwait').hidden = false;
+    var done = function () { busy = false; $('adwait').hidden = true; show(id); };
+    window.NyotaBridge.showInterstitial('button_click').then(done, done);
+  }
   function show(id) {
     ORDER.forEach(function (s) { $(s).classList.toggle('active', s === id); });
     var idx = ORDER.indexOf(id);
@@ -43,7 +52,7 @@
   document.addEventListener('click', function (e) {
     if (e.target.hasAttribute && e.target.hasAttribute('data-back')) {
       var cur = ORDER.findIndex(function (s) { return $(s).classList.contains('active'); });
-      show(ORDER[Math.max(1, cur - 1)]);
+      go(ORDER[Math.max(1, cur - 1)]);
     }
   });
 
@@ -74,25 +83,24 @@
       if (users[phone]) return err.textContent = 'This phone number is already registered. Please log in.';
       hash(phone + ':' + pass).then(function (h) {
         users[phone] = { name: name, phone: phone, id: id, pw: h, status: 'draft' };
-        save(users); setSess(phone); show('s-edu');
+        save(users); setSess(phone); go('s-edu');
       });
     } else {
       if (!users[phone]) return err.textContent = 'No account found for this number.';
       hash(phone + ':' + pass).then(function (h) {
         if (users[phone].pw !== h) return err.textContent = 'Incorrect password.';
-        setSess(phone); resume();
+        setSess(phone); resume(true);
       });
     }
   };
 
-  function resume() {
-    var u = me();
+  function resume(ad) {
+    var u = me(), nav = ad ? go : show;
     if (!u) return show('s-auth');
-    if (u.status === 'in_review') return show('s-review');
-    if (u.loan) return show('s-calc');
-    if (u.guarantors) return show('s-calc');
-    if (u.edu) return show('s-guar');
-    show('s-edu');
+    if (u.status === 'in_review') return nav('s-review');
+    if (u.guarantors) return nav('s-calc');
+    if (u.edu) return nav('s-guar');
+    nav('s-edu');
   }
 
   /* ---------- education ---------- */
@@ -106,7 +114,7 @@
     if (!oc) return err.textContent = 'Select your occupation.';
     err.textContent = '';
     update({ edu: { level: +lv, school: sc, year: y, occ: +oc } });
-    show('s-guar');
+    go('s-guar');
   };
 
   /* ---------- guarantors ---------- */
@@ -125,7 +133,7 @@
     if (gs[0].phone === gs[1].phone || gs[0].id === gs[1].id) return err.textContent = 'Guarantors must be two different people.';
     err.textContent = '';
     update({ guarantors: gs });
-    show('s-calc');
+    go('s-calc');
   };
 
   /* ---------- calculator (animated) ---------- */
@@ -157,7 +165,7 @@
     if (!init) { var u = me(); if (u) update({ loan: { amount: a, term: term } }); }
   }
   $('amt').oninput = function () { calc(); };
-  $('calcNext').onclick = function () { calc(); show('s-award'); };
+  $('calcNext').onclick = function () { calc(); go('s-award'); };
 
   /* ---------- award ---------- */
   // Limit between 10,000 and 50,000 from education level (1-5), occupation (1-4) and guarantors.
@@ -194,11 +202,13 @@
     }
   }
   $('submitApp').onclick = function () {
-    update({ status: 'in_review', submittedAt: Date.now() });
-    show('s-review');
+    var now = Date.now();
+    update({ status: 'in_review', submittedAt: now, deadline: now + WINDOW });
+    go('s-review');
   };
 
   /* ---------- in review ---------- */
+  var C = 2 * Math.PI * 52;
   function fillReview() {
     var u = me(); if (!u) return;
     var a = u.award || {};
@@ -206,19 +216,25 @@
     $('rPhone').textContent = u.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
     $('rId').textContent = u.id;
     $('rLoan').textContent = a.amount ? kes(a.amount) + ' · ' + a.term + ' mo' : '—';
-    $('rStatus').textContent = 'In review';
+    $('sweep').style.strokeDasharray = C;
+    tickTimer();
   }
-  // Countdown with no time assigned: the digits cycle as a placeholder while the ring orbits.
-  var tick = 0;
-  setInterval(function () {
-    if (!$('s-review').classList.contains('active')) return;
-    tick++;
-    $('digits').textContent = tick % 2 ? '--:--:--' : '00:00:00';
-  }, 1000);
+  function p2(n) { return ('0' + n).slice(-2); }
+  function tickTimer() {
+    var u = me(); if (!u || !u.deadline) return;
+    var left = Math.max(0, u.deadline - Date.now()), s = Math.floor(left / 1000);
+    $('digits').textContent = p2(Math.floor(s / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60);
+    $('sweep').style.strokeDashoffset = C * (1 - left / WINDOW);
+    var done = left === 0, st = $('rStatus');
+    st.textContent = done ? 'Awarded' : 'In review';
+    st.className = 'badge' + (done ? ' ok' : '');
+    $('tlabel').textContent = done ? 'Award ready' : 'Time left for award';
+  }
+  setInterval(function () { if ($('s-review').classList.contains('active')) tickTimer(); }, 1000);
 
   $('logout').onclick = function () { setSess(null); setMode('login'); show('s-auth'); };
 
   /* ---------- start ---------- */
   setMode('signup');
-  if (sess() && me()) resume(); else show('s-auth');
+  if (sess() && me()) resume(false); else show('s-auth');
 })();
