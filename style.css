@@ -86,5 +86,4 @@ input[type=range]{padding:0;border:0;height:34px;background:none;accent-color:va
 .dial-tx small{color:var(--mut);font-size:.78rem}
 .dial-tx b{font-size:1.7rem;letter-spacing:2px}
 .dial-go{flex:none;font-size:.8rem;font-weight:700;color:#0f2218;background:#fff;padding:6px 10px;border-radius:14px}
-.dial-sub{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;color:var(--mut);font-size:.8rem}
-.dial-sub button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:12px;padding:5px 12px;font-size:.78rem;cursor:pointer}
+.dial-sub{display:flex;justify-content:center;text-align:center;align-items:center;gap:10px;margin-top:8px;color:var(--mut);font-size:.8rem}
