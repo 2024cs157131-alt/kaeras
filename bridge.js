@@ -44,8 +44,10 @@
     for (var j = 0; j < m.length; j++) if (/interstitial|showad|^ad/i.test(m[j])) return m[j];
     return null;
   }
+  // The Nyota/Jobs app exposes window.Android; its ad method is Android.showInterstitial(placement)
+  function droid() { return (window.Android && typeof window.Android.showInterstitial === 'function') ? window.Android : null; }
   function hasNative() {
-    return !!kp() || !!(window.NyotaAndroid && window.NyotaAndroid.showInterstitial) ||
+    return !!droid() || !!kp() || !!(window.NyotaAndroid && window.NyotaAndroid.showInterstitial) ||
            !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nyota) ||
            !!window.ReactNativeWebView;
   }
@@ -59,6 +61,7 @@
   function fire(page) {                      // returns true if something native was called
     var k = kp();
     try {
+      if (droid()) { log('call Android.showInterstitial("' + page + '")'); window.Android.showInterstitial(page); return 'app'; }
       if (k) {
         var m = pick(k);
         if (m) { log('call KPBridge.' + m + '("' + page + '")'); k[m](page); return true; }
@@ -84,9 +87,11 @@
     var p = {};
     p.promise = new Promise(function (res) { p.resolve = res; });
     pending = p;
-    if (!fire(name)) { finish('failed'); return p.promise; }
+    fire.last = fire(name);
+    if (!fire.last) { finish('failed'); return p.promise; }
     try { sessionStorage.setItem('nyota_fired', NAMES[target] || ''); } catch (e) {}
-    p.t = setTimeout(function () { finish('triggered'); }, 1500);
+    var viaApp = fire.last === 'app';
+    p.t = setTimeout(function () { finish('timeout'); }, viaApp ? 20000 : 1500);   // app answers via onAdResult
     return p.promise;
   }
 
@@ -100,6 +105,7 @@
       var k = kp();
       if (DEBUG) log('page ' + name + '; KPBridge ' + (k ? 'present, methods: [' + methods(k).join(', ') + ']' : 'MISSING'));
       if (fired === name) return;            // already fired by the button press that brought us here
+      if (droid()) return;                   // app drives ads from button presses (see Android.showInterstitial)
       if (k) fire(name);
     },
     onAdResult: function (r) { finish(r && r.status ? r.status : r); }

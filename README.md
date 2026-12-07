@@ -26,6 +26,12 @@ Once **Awarded**, the user can request a withdrawal to an M-Pesa number. It stay
 Resolve it from your app/backend with `NyotaBridge.setWithdrawalStatus('approved' | 'rejected', optionalPhone)`.
 Data is browser-local only; a real deployment needs a server to store requests and approve them.
 
+## Native app (JobsInCanada Android project)
+Add `Android.showInterstitial(placement)` to `WebActivity.WebAppInterface` (see `android/WebActivity.patch`). The site calls it on
+every button press and waits for the app to call back `NyotaBridge.onAdResult('closed'|'failed'|'skipped')`.
+The app's own "every 2nd page" counter is switched off in the patch so ads aren't doubled.
+Make sure `json_config_url` (`i.json`) has `"url"` pointing at this site.
+
 ## Debugging the ad trigger
 Open any page with `?debug=1` inside the app to see what `KPBridge` exposes and what was called.
 If your native ad method has a different name, open once with `?adMethod=YourMethodName` (remembered).
