@@ -1,8 +1,8 @@
-/* Kaeras Loans – demo front-end. Data is kept in this browser's localStorage only. */
+/* Nyota Fund – demo front-end. Data is kept in this browser's localStorage only. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var KEY = 'kaeras_users', SESS = 'kaeras_session';
+  var KEY = 'nyota_users', SESS = 'nyota_session';
   var ORDER = ['s-auth', 's-edu', 's-guar', 's-calc', 's-award', 's-review'];
   var RATE = 10; // flat % of principal
   var term = 3;
