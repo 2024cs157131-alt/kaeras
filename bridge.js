@@ -1,16 +1,49 @@
 /* Nyota Fund - WebView bridge for interstitial ads.
- * Native object (same one the PHP pages use): window.KPBridge
- *   - if it has showInterstitial(placement) it is called and the app answers via NyotaBridge.onAdResult('closed'|'failed')
- *   - otherwise KPBridge.onPageLoad('button_click:<screen>') is called (the hook the app already uses); the page
- *     continues ~1.2 s later or sooner if the app calls NyotaBridge.onAdResult(...)
- * Fallbacks: window.NyotaAndroid.showInterstitial, webkit.messageHandlers.nyota, ReactNativeWebView.postMessage.
- * With no native bridge (plain browser) the page never waits.
+ *
+ * The native app exposes window.KPBridge (the PHP pages call KPBridge.onPageLoad('intro')).
+ * This bridge looks at what KPBridge really offers and uses, in order:
+ *   1. a method whose name looks like an ad call (showInterstitial, showInterstitialAd, showAd, ...) - or the one
+ *      forced with ?adMethod=NAME (remembered in localStorage)
+ *   2. KPBridge.onPageLoad(<page name>)
+ * It fires on every button press (before navigating) and, if no button press fired already, on page load.
+ * Add ?debug=1 to any page to see an on-screen log of what KPBridge exposes and what was called.
+ * Native may call NyotaBridge.onAdResult('closed') when the ad is dismissed; otherwise the page continues
+ * after ~1.5 s. With no native bridge (plain browser) nothing waits.
  */
 (function () {
   'use strict';
-  var TIMEOUT_MS = 20000, pending = null, lastScreen = 'screen';
+  var NAMES = { 's-auth': 'login', 's-edu': 'education', 's-guar': 'guarantors', 's-calc': 'calculator', 's-award': 'award', 's-review': 'review' };
+  var pending = null, lastScreen = 's-auth', dbg = null;
 
+  try {
+    var q = /[?&]adMethod=([\w$]+)/.exec(location.search);
+    if (q) localStorage.setItem('nyota_adMethod', q[1]);
+  } catch (e) {}
+  var DEBUG = /[?&]debug=1/.test(location.search);
+
+  function log(msg) {
+    if (!DEBUG) return;
+    if (!dbg) {
+      dbg = document.createElement('pre');
+      dbg.style.cssText = 'position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;margin:0;padding:8px;background:#000c;color:#9f9;font:11px/1.35 monospace;z-index:99;white-space:pre-wrap';
+      (document.body || document.documentElement).appendChild(dbg);
+    }
+    dbg.textContent += msg + '\n'; dbg.scrollTop = dbg.scrollHeight;
+  }
   function kp() { return window.KPBridge || null; }
+  function methods(k) {
+    var out = [];
+    try { for (var n in k) if (typeof k[n] === 'function') out.push(n); } catch (e) {}
+    return out;
+  }
+  function pick(k) {
+    var forced; try { forced = localStorage.getItem('nyota_adMethod'); } catch (e) {}
+    if (forced && typeof k[forced] === 'function') return forced;
+    var m = methods(k), pri = ['showInterstitial', 'showInterstitialAd', 'showAd', 'loadAndShowInterstitial', 'showInterstitialAds'];
+    for (var i = 0; i < pri.length; i++) if (typeof k[pri[i]] === 'function') return pri[i];
+    for (var j = 0; j < m.length; j++) if (/interstitial|showad|^ad/i.test(m[j])) return m[j];
+    return null;
+  }
   function hasNative() {
     return !!kp() || !!(window.NyotaAndroid && window.NyotaAndroid.showInterstitial) ||
            !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nyota) ||
@@ -20,44 +53,55 @@
     if (!pending) return;
     clearTimeout(pending.t);
     var r = pending.resolve; pending = null;
+    log('-> continue (' + status + ')');
     r(status || 'closed');
   }
-  function showInterstitial(placement, inPlace) {
-    placement = placement || 'button_click';
+  function fire(page) {                      // returns true if something native was called
+    var k = kp();
+    try {
+      if (k) {
+        var m = pick(k);
+        if (m) { log('call KPBridge.' + m + '("' + page + '")'); k[m](page); return true; }
+        if (typeof k.onPageLoad === 'function') { log('call KPBridge.onPageLoad("' + page + '")'); k.onPageLoad(page); return true; }
+        log('KPBridge has no usable method');
+      }
+      if (window.NyotaAndroid && window.NyotaAndroid.showInterstitial) { window.NyotaAndroid.showInterstitial(page); return true; }
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nyota) {
+        window.webkit.messageHandlers.nyota.postMessage({ action: 'showInterstitial', placement: page }); return true;
+      }
+      if (window.ReactNativeWebView) {
+        window.ReactNativeWebView.postMessage(JSON.stringify({ action: 'showInterstitial', placement: page })); return true;
+      }
+    } catch (e) { log('error: ' + e); }
+    return false;
+  }
+
+  // Button press: fire the ad hook for the page we are about to show, then continue.
+  function showInterstitial(target, inPlace) {
     if (pending) return pending.promise;
+    var name = NAMES[target] || (inPlace ? NAMES[lastScreen] : 'button_click');
     if (!hasNative()) return Promise.resolve('no_bridge');
-    var p = {}, k = kp();
+    var p = {};
     p.promise = new Promise(function (res) { p.resolve = res; });
     pending = p;
-    try {
-      if (k && typeof k.showInterstitial === 'function') {
-        p.t = setTimeout(function () { finish('timeout'); }, TIMEOUT_MS);
-        k.showInterstitial(placement);
-      } else if (k && typeof k.onPageLoad === 'function') {
-        if (!inPlace) { finish('deferred'); return p.promise; }   // the next page's load calls onPageLoad
-        p.t = setTimeout(function () { finish('triggered'); }, 1200);
-        k.onPageLoad(placement + ':' + lastScreen);
-      } else if (window.NyotaAndroid && window.NyotaAndroid.showInterstitial) {
-        p.t = setTimeout(function () { finish('timeout'); }, TIMEOUT_MS);
-        window.NyotaAndroid.showInterstitial(placement);
-      } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nyota) {
-        p.t = setTimeout(function () { finish('timeout'); }, TIMEOUT_MS);
-        window.webkit.messageHandlers.nyota.postMessage({ action: 'showInterstitial', placement: placement });
-      } else {
-        p.t = setTimeout(function () { finish('timeout'); }, TIMEOUT_MS);
-        window.ReactNativeWebView.postMessage(JSON.stringify({ action: 'showInterstitial', placement: placement }));
-      }
-    } catch (e) { finish('failed'); }
+    if (!fire(name)) { finish('failed'); return p.promise; }
+    try { sessionStorage.setItem('nyota_fired', NAMES[target] || ''); } catch (e) {}
+    p.t = setTimeout(function () { finish('triggered'); }, 1500);
     return p.promise;
   }
 
   window.NyotaBridge = {
     showInterstitial: showInterstitial,
     isNative: hasNative,
-    pageLoad: function (name) {   // like the app's other pages: KPBridge.onPageLoad('<page>')
-      try { var k = kp(); if (k && typeof k.onPageLoad === 'function' && typeof k.showInterstitial !== 'function') k.onPageLoad(name); } catch (e) {}
-    },
     setScreen: function (s) { lastScreen = s; },
+    pageLoad: function (screen) {
+      var name = NAMES[screen] || screen, fired = null;
+      try { fired = sessionStorage.getItem('nyota_fired'); sessionStorage.removeItem('nyota_fired'); } catch (e) {}
+      var k = kp();
+      if (DEBUG) log('page ' + name + '; KPBridge ' + (k ? 'present, methods: [' + methods(k).join(', ') + ']' : 'MISSING'));
+      if (fired === name) return;            // already fired by the button press that brought us here
+      if (k) fire(name);
+    },
     onAdResult: function (r) { finish(r && r.status ? r.status : r); }
   };
 })();

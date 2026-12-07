@@ -9,7 +9,7 @@
   var ORDER = ['s-auth', 's-edu', 's-guar', 's-calc', 's-award', 's-review'];
   var WINDOW = 72 * 3600 * 1000; // award decision window
   var RATE = 10; // flat % of principal
-  var term = 3;
+  var term = 3, MIN_TERM = 3;
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(u) { try { localStorage.setItem(KEY, JSON.stringify(u)); } catch (e) {} }
@@ -40,14 +40,14 @@
     if (busy) return;
     busy = true; $('adwait').hidden = false;
     var done = function () { goto(id); };
-    window.NyotaBridge.showInterstitial('button_click').then(done, done);
+    window.NyotaBridge.showInterstitial(id).then(done, done);
   }
   // gate(): same, for a button that stays on the page
   function gate(cb) {
     if (busy) return;
     busy = true; $('adwait').hidden = false;
     var done = function () { busy = false; $('adwait').hidden = true; cb(); };
-    window.NyotaBridge.showInterstitial('button_click', true).then(done, done);
+    window.NyotaBridge.showInterstitial(CUR, true).then(done, done);
   }
   function show(id) {
     if (id !== CUR) return goto(id);
@@ -144,7 +144,7 @@
 
   /* ---------- calculator (animated) ---------- */
   var termsEl = $('terms');
-  [1, 2, 3, 4, 5, 6].forEach(function (m) {
+  [3, 4, 5, 6].forEach(function (m) {   // minimum repayment period is 3 months
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.textContent = m + (m === 1 ? ' mo' : ' mos'); b.dataset.m = m;
     b.onclick = function () { term = m; calc(); };
@@ -186,11 +186,12 @@
     $('aSpin').hidden = false; $('aBody').hidden = true;
     setTimeout(function () {
       var limit = limitFor(u), req = u.loan.amount, got = Math.min(req, limit), tot = got * (1 + RATE / 100);
-      update({ award: { limit: limit, amount: got, term: u.loan.term, total: tot } });
+      var tm = Math.max(MIN_TERM, u.loan.term | 0);
+      update({ award: { limit: limit, amount: got, term: tm, total: tot } });
       $('aSpin').hidden = true; $('aBody').hidden = false;
       tween('limitOut', limit);
       $('reqOut').textContent = kes(req); $('awOut').textContent = kes(got);
-      $('awTerm').textContent = u.loan.term + (u.loan.term === 1 ? ' month' : ' months');
+      $('awTerm').textContent = Math.max(MIN_TERM, u.loan.term | 0) + ' months';
       $('awTot').textContent = kes(tot);
       $('awardNote').textContent = req > limit ? 'You asked for ' + kes(req) + ', so we have awarded your maximum limit.' : 'Your requested amount is fully approved.';
       confetti();

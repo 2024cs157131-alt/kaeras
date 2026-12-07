@@ -25,3 +25,8 @@ Submitting starts a countdown of 72 hours or less (random 1-72 h, stored in `loc
 Once **Awarded**, the user can request a withdrawal to an M-Pesa number. It stays **Pending approval** until approved.
 Resolve it from your app/backend with `NyotaBridge.setWithdrawalStatus('approved' | 'rejected', optionalPhone)`.
 Data is browser-local only; a real deployment needs a server to store requests and approve them.
+
+## Debugging the ad trigger
+Open any page with `?debug=1` inside the app to see what `KPBridge` exposes and what was called.
+If your native ad method has a different name, open once with `?adMethod=YourMethodName` (remembered).
+Minimum repayment period is 3 months (3-6 offered).
