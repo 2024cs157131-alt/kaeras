@@ -8,16 +8,13 @@
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="s-auth">
 <div class="app">
   <header class="top">
     <div class="brand"><img class="logo" src="logo.png" alt="Nyota Fund logo"> Nyota Fund</div>
-    <div class="steps" id="steps" aria-hidden="true"></div>
   </header>
-
   <main>
-    <!-- 1. SIGN UP / LOGIN -->
-    <section class="screen" id="s-auth">
+    <section class="screen active" id="s-auth">
       <img class="hero" src="logo.png" alt="Nyota Fund"><h1 id="authTitle">Create your account</h1>
       <p class="muted">Kuza, Imarisha, Endeza Vijana! Get a loan of KSh 10,000 – 50,000.</p>
       <form id="authForm" novalidate>
@@ -33,142 +30,6 @@
         <button class="btn" id="authBtn">Sign up</button>
       </form>
       <p class="switch"><span id="authSwitchText">Already have an account?</span> <a href="#" id="authSwitch">Log in</a></p>
-    </section>
-
-    <!-- 2. REGISTRATION: EDUCATION -->
-    <section class="screen" id="s-edu">
-      <h1>Education background</h1>
-      <p class="muted">Tell us about your education. This helps set your loan limit.</p>
-      <form id="eduForm" novalidate>
-        <div class="field"><label for="level">Highest level of education</label>
-          <select id="level">
-            <option value="">Select…</option>
-            <option value="1">Primary (KCPE)</option>
-            <option value="2">Secondary (KCSE)</option>
-            <option value="3">Certificate / Diploma</option>
-            <option value="4">Bachelor's degree</option>
-            <option value="5">Master's / PhD</option>
-          </select></div>
-        <div class="field"><label for="school">Institution attended</label>
-          <input id="school" placeholder="e.g. Kenyatta University"></div>
-        <div class="field"><label for="year">Year completed</label>
-          <input id="year" inputmode="numeric" maxlength="4" placeholder="e.g. 2022"></div>
-        <div class="field"><label for="occ">Occupation / income source</label>
-          <select id="occ">
-            <option value="">Select…</option>
-            <option value="1">Student</option>
-            <option value="2">Self-employed / business</option>
-            <option value="3">Casual / informal work</option>
-            <option value="4">Employed (salary)</option>
-          </select></div>
-        <p class="error" id="eduErr"></p>
-        <div class="row"><button type="button" class="btn ghost" data-back>Back</button><button class="btn">Continue</button></div>
-      </form>
-    </section>
-
-    <!-- 3. GUARANTORS -->
-    <section class="screen" id="s-guar">
-      <h1>Guarantors</h1>
-      <p class="muted">Add two people who can vouch for you. They must be different from you.</p>
-      <form id="guarForm" novalidate>
-        <div class="card"><h3>Guarantor 1</h3>
-          <div class="field"><label>Full name</label><input id="g1n" placeholder="Full name"></div>
-          <div class="field"><label>Phone number</label><input id="g1p" type="tel" inputmode="numeric" maxlength="12" placeholder="07XX XXX XXX"></div>
-          <div class="field"><label>National ID</label><input id="g1i" inputmode="numeric" maxlength="8" placeholder="ID number"></div>
-          <div class="field"><label>Relationship</label>
-            <select id="g1r"><option value="">Select…</option><option>Parent</option><option>Sibling</option><option>Spouse</option><option>Friend</option><option>Colleague</option><option>Other relative</option></select></div>
-        </div>
-        <div class="card"><h3>Guarantor 2</h3>
-          <div class="field"><label>Full name</label><input id="g2n" placeholder="Full name"></div>
-          <div class="field"><label>Phone number</label><input id="g2p" type="tel" inputmode="numeric" maxlength="12" placeholder="07XX XXX XXX"></div>
-          <div class="field"><label>National ID</label><input id="g2i" inputmode="numeric" maxlength="8" placeholder="ID number"></div>
-          <div class="field"><label>Relationship</label>
-            <select id="g2r"><option value="">Select…</option><option>Parent</option><option>Sibling</option><option>Spouse</option><option>Friend</option><option>Colleague</option><option>Other relative</option></select></div>
-        </div>
-        <p class="error" id="guarErr"></p>
-        <div class="row"><button type="button" class="btn ghost" data-back>Back</button><button class="btn">Continue</button></div>
-      </form>
-    </section>
-
-    <!-- 4. LOAN CALCULATOR -->
-    <section class="screen" id="s-calc">
-      <h1>Loan calculator</h1>
-      <p class="muted">Choose how much you need and how long to repay.</p>
-      <div class="card center">
-        <div class="label">You borrow</div>
-        <div class="big" id="amtOut">KSh 10,000</div>
-        <input type="range" id="amt" min="10000" max="50000" step="1000" value="10000">
-        <div class="scale"><span>10,000</span><span>50,000</span></div>
-      </div>
-      <div class="card">
-        <div class="label">Repayment period</div>
-        <div class="chips" id="terms"></div>
-      </div>
-      <div class="card result">
-        <div class="line"><span>Interest (<b id="rateOut">10</b>%)</span><b id="intOut">KSh 0</b></div>
-        <div class="line"><span>Monthly payment</span><b id="monOut">KSh 0</b></div>
-        <div class="line total"><span>Total to repay</span><b id="totOut">KSh 0</b></div>
-        <div class="bar"><i id="bar"></i></div>
-        <div class="bar-legend"><span>■ Principal</span><span class="i">■ Interest</span></div>
-      </div>
-      <div class="row"><button type="button" class="btn ghost" data-back>Back</button><button class="btn" id="calcNext">Check my award</button></div>
-    </section>
-
-    <!-- 5. AWARD -->
-    <section class="screen" id="s-award">
-      <h1>Your loan award</h1>
-      <div class="award">
-        <div class="spinner" id="aSpin"><div></div><p>Assessing your profile…</p></div>
-        <div class="award-body" id="aBody" hidden>
-          <div class="confetti" id="confetti"></div>
-          <p class="muted">Congratulations! You qualify for up to</p>
-          <div class="giant" id="limitOut">KSh 0</div>
-          <p class="muted" id="awardNote"></p>
-          <p class="note72">⏱ Your award is released within <b>72 hours or less</b> of submitting.</p>
-          <div class="card result">
-            <div class="line"><span>Requested</span><b id="reqOut"></b></div>
-            <div class="line"><span>Awarded</span><b id="awOut"></b></div>
-            <div class="line"><span>Period</span><b id="awTerm"></b></div>
-            <div class="line total"><span>Total to repay</span><b id="awTot"></b></div>
-          </div>
-          <div class="row"><button type="button" class="btn ghost" data-back>Adjust</button><button class="btn" id="submitApp">Submit application</button></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. IN REVIEW -->
-    <section class="screen" id="s-review">
-      <h1>Application in review</h1>
-      <div class="timer" aria-label="72 hour award countdown">
-        <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="sweep" id="sweep" cx="60" cy="60" r="52"/></svg>
-        <div class="digits" id="digits">00:00:00</div>
-        <div class="tlabel" id="tlabel">Time since submission</div>
-      </div>
-      <div class="card profile">
-        <div class="line"><span>Name</span><b id="rName"></b></div>
-        <div class="line"><span>Phone</span><b id="rPhone"></b></div>
-        <div class="line"><span>ID number</span><b id="rId"></b></div>
-        <div class="line"><span>Loan</span><b id="rLoan"></b></div>
-        <div class="line"><span>Status</span><b class="badge" id="rStatus">In review</b></div>
-      </div>
-      <div class="card" id="wCard" hidden>
-        <h3>Withdraw your award</h3>
-        <div id="wForm">
-          <div class="line"><span>Amount</span><b id="wAmt"></b></div>
-          <div class="field" style="margin-top:10px"><label for="wPhone">M-Pesa number</label>
-            <input id="wPhone" type="tel" inputmode="numeric" maxlength="12" placeholder="07XX XXX XXX"></div>
-          <p class="error" id="wErr"></p>
-          <button class="btn" id="wBtn">Request withdrawal</button>
-        </div>
-        <div id="wStatus" hidden>
-          <div class="line"><span>Amount</span><b id="wsAmt"></b></div>
-          <div class="line"><span>To M-Pesa</span><b id="wsPhone"></b></div>
-          <div class="line"><span>Requested</span><b id="wsTime"></b></div>
-          <div class="line"><span>Status</span><b class="badge" id="wsBadge">Pending approval</b></div>
-        </div>
-      </div>
-      <p class="muted center-t">Your award will be decided and released within 72 hours or less.</p>
-      <button class="btn ghost" id="logout">Log out</button>
     </section>
   </main>
 </div>

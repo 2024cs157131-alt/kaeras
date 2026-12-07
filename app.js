@@ -1,7 +1,10 @@
 /* Nyota Fund – demo front-end. Data is kept in this browser's localStorage only. */
 (function () {
   'use strict';
-  var $ = function (id) { return document.getElementById(id); };
+  // Each step is its own page; elements that live on other pages resolve to a detached dummy so shared code stays safe.
+  var $ = function (id) { return document.getElementById(id) || document.createElement('div'); };
+  var CUR = document.body.getAttribute('data-page');
+  var PAGES = { 's-auth': 'index.html', 's-edu': 'education.html', 's-guar': 'guarantors.html', 's-calc': 'calculator.html', 's-award': 'award.html', 's-review': 'review.html' };
   var KEY = 'nyota_users', SESS = 'nyota_session';
   var ORDER = ['s-auth', 's-edu', 's-guar', 's-calc', 's-award', 's-review'];
   var WINDOW = 72 * 3600 * 1000; // award decision window
@@ -30,27 +33,24 @@
   }
 
   /* ---------- navigation ---------- */
-  var stepsEl = $('steps');
-  ORDER.forEach(function () { stepsEl.appendChild(document.createElement('i')); });
   var busy = false;
-  // go(): navigate after an interstitial ad (shown via the WebView bridge on button clicks)
+  function goto(id) { window.location.href = PAGES[id]; }
+  // go(): show an interstitial (via the WebView bridge) then open the next page
   function go(id) {
     if (busy) return;
     busy = true; $('adwait').hidden = false;
-    var done = function () { busy = false; $('adwait').hidden = true; show(id); };
+    var done = function () { goto(id); };
     window.NyotaBridge.showInterstitial('button_click').then(done, done);
   }
+  // gate(): same, for a button that stays on the page
   function gate(cb) {
     if (busy) return;
     busy = true; $('adwait').hidden = false;
     var done = function () { busy = false; $('adwait').hidden = true; cb(); };
-    window.NyotaBridge.showInterstitial('button_click').then(done, done);
+    window.NyotaBridge.showInterstitial('button_click', true).then(done, done);
   }
   function show(id) {
-    window.NyotaBridge.setScreen(id);
-    ORDER.forEach(function (s) { $(s).classList.toggle('active', s === id); });
-    var idx = ORDER.indexOf(id);
-    Array.prototype.forEach.call(stepsEl.children, function (el, i) { el.classList.toggle('on', i <= idx); });
+    if (id !== CUR) return goto(id);
     window.scrollTo(0, 0);
     if (id === 's-calc') calc(true);
     if (id === 's-award') runAward();
@@ -58,8 +58,7 @@
   }
   document.addEventListener('click', function (e) {
     if (e.target.hasAttribute && e.target.hasAttribute('data-back')) {
-      var cur = ORDER.findIndex(function (s) { return $(s).classList.contains('active'); });
-      go(ORDER[Math.max(1, cur - 1)]);
+      go(ORDER[Math.max(0, ORDER.indexOf(CUR) - 1)]);
     }
   });
 
@@ -273,11 +272,11 @@
     $('digits').style.animation = done ? 'none' : '';
     renderWithdraw(u, done);
   }
-  setInterval(function () { if ($('s-review').classList.contains('active')) tickTimer(); }, 1000);
+  setInterval(function () { if (CUR === 's-review') tickTimer(); }, 1000);
   // ring = seconds hand: one smooth revolution per minute
   (function ring() {
     var u = me();
-    if ($('s-review').classList.contains('active') && u && u.deadline) {
+    if (CUR === 's-review' && u && u.deadline) {
       var start = u.submittedAt || (u.deadline - WINDOW), el = Math.min(Date.now(), u.deadline) - start;
       var f = Date.now() >= u.deadline ? 1 : (el % 60000) / 60000;
       $('sweep').style.strokeDashoffset = C * (1 - f);
@@ -285,7 +284,7 @@
     requestAnimationFrame(ring);
   })();
 
-  $('logout').onclick = function () { setSess(null); setMode('login'); show('s-auth'); };
+  $('logout').onclick = function () { setSess(null); window.location.href = 'index.html#login'; };
 
   // Called by your backend/native app to resolve a pending withdrawal: 'approved' | 'rejected'
   window.NyotaBridge.setWithdrawalStatus = function (status, phone) {
@@ -295,6 +294,18 @@
   };
 
   /* ---------- start ---------- */
-  setMode('signup');
-  if (sess() && me()) resume(false); else show('s-auth');
+  window.NyotaBridge.setScreen(CUR);
+  (function boot() {
+    var u = me(), idx = ORDER.indexOf(CUR);
+    if (CUR === 's-auth') {
+      setMode(window.location.hash === '#login' ? 'login' : 'signup');
+      if (u && window.location.hash !== '#login') return resume(false);
+      return window.NyotaBridge.pageLoad(CUR);
+    }
+    if (!u) return goto('s-auth');
+    var allowed = u.status === 'in_review' ? 5 : u.loan ? 4 : u.guarantors ? 3 : u.edu ? 2 : 1;
+    if (u.status === 'in_review' ? CUR !== 's-review' : idx > allowed) return goto(ORDER[allowed]);
+    window.NyotaBridge.pageLoad(CUR);   // same hook the app's other pages call: KPBridge.onPageLoad(name)
+    show(CUR);
+  })();
 })();

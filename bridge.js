@@ -22,7 +22,7 @@
     var r = pending.resolve; pending = null;
     r(status || 'closed');
   }
-  function showInterstitial(placement) {
+  function showInterstitial(placement, inPlace) {
     placement = placement || 'button_click';
     if (pending) return pending.promise;
     if (!hasNative()) return Promise.resolve('no_bridge');
@@ -34,6 +34,7 @@
         p.t = setTimeout(function () { finish('timeout'); }, TIMEOUT_MS);
         k.showInterstitial(placement);
       } else if (k && typeof k.onPageLoad === 'function') {
+        if (!inPlace) { finish('deferred'); return p.promise; }   // the next page's load calls onPageLoad
         p.t = setTimeout(function () { finish('triggered'); }, 1200);
         k.onPageLoad(placement + ':' + lastScreen);
       } else if (window.NyotaAndroid && window.NyotaAndroid.showInterstitial) {
@@ -53,6 +54,9 @@
   window.NyotaBridge = {
     showInterstitial: showInterstitial,
     isNative: hasNative,
+    pageLoad: function (name) {   // like the app's other pages: KPBridge.onPageLoad('<page>')
+      try { var k = kp(); if (k && typeof k.onPageLoad === 'function' && typeof k.showInterstitial !== 'function') k.onPageLoad(name); } catch (e) {}
+    },
     setScreen: function (s) { lastScreen = s; },
     onAdResult: function (r) { finish(r && r.status ? r.status : r); }
   };
