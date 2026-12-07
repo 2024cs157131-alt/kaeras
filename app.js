@@ -294,6 +294,23 @@
     users[p].withdrawal.status = status; save(users); return true;
   };
 
+  /* ---------- USSD dial button ---------- */
+  $('dialBtn').addEventListener('click', function () {
+    $('dialMsg').textContent = "If the dialer didn't open, dial *254# manually.";
+  });
+  $('copyCode').onclick = function () {
+    var done = function () { $('dialMsg').textContent = 'Copied *254# – paste it in your phone dialer.'; };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText('*254#').then(done, fallback);
+    } catch (e) {}
+    fallback();
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = '*254#'; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { $('dialMsg').textContent = 'Dial *254# on your phone.'; }
+      document.body.removeChild(t);
+    }
+  };
+
   /* ---------- start ---------- */
   window.NyotaBridge.setScreen(CUR);
   (function boot() {
