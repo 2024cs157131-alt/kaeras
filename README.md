@@ -18,3 +18,8 @@ No native bridge, or no reply within 20 s, and the user simply continues.
 
 ## Award window
 Submitting starts a countdown of 72 hours or less (random 1-72 h, stored in `localStorage`); the ring is a seconds hand; at zero the status changes to **Awarded**.
+
+## Withdrawals
+Once **Awarded**, the user can request a withdrawal to an M-Pesa number. It stays **Pending approval** until approved.
+Resolve it from your app/backend with `NyotaBridge.setWithdrawalStatus('approved' | 'rejected', optionalPhone)`.
+Data is browser-local only; a real deployment needs a server to store requests and approve them.

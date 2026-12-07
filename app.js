@@ -40,6 +40,12 @@
     var done = function () { busy = false; $('adwait').hidden = true; show(id); };
     window.NyotaBridge.showInterstitial('button_click').then(done, done);
   }
+  function gate(cb) {
+    if (busy) return;
+    busy = true; $('adwait').hidden = false;
+    var done = function () { busy = false; $('adwait').hidden = true; cb(); };
+    window.NyotaBridge.showInterstitial('button_click').then(done, done);
+  }
   function show(id) {
     ORDER.forEach(function (s) { $(s).classList.toggle('active', s === id); });
     var idx = ORDER.indexOf(id);
@@ -221,6 +227,32 @@
     $('sweep').style.strokeDasharray = C;
     tickTimer();
   }
+  function renderWithdraw(u, awarded) {
+    var w = u.withdrawal, a = u.award || {};
+    $('wCard').hidden = !awarded;
+    if (!awarded) return;
+    $('wForm').hidden = !!w; $('wStatus').hidden = !w;
+    if (!w) {
+      $('wAmt').textContent = kes(a.amount || 0);
+      if (!$('wPhone').value) $('wPhone').value = u.phone;
+    } else {
+      $('wsAmt').textContent = kes(w.amount);
+      $('wsPhone').textContent = w.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
+      $('wsTime').textContent = new Date(w.requestedAt).toLocaleString('en-KE');
+      var ok = w.status === 'approved', b = $('wsBadge');
+      b.textContent = ok ? 'Approved – sent' : w.status === 'rejected' ? 'Rejected' : 'Pending approval';
+      b.className = 'badge' + (ok ? ' ok' : '');
+    }
+  }
+  $('wBtn').onclick = function () {
+    var u = me(), ph = digits($('wPhone').value);
+    if (!validPhone(ph)) return $('wErr').textContent = 'Enter a valid M-Pesa number.';
+    $('wErr').textContent = '';
+    gate(function () {
+      update({ withdrawal: { amount: u.award.amount, phone: ph, requestedAt: Date.now(), status: 'pending' } });
+      tickTimer();
+    });
+  };
   function p2(n) { return ('0' + n).slice(-2); }
   function tickTimer() {
     var u = me(); if (!u || !u.deadline) return;
@@ -230,6 +262,7 @@
     st.textContent = done ? 'Awarded' : 'In review';
     st.className = 'badge' + (done ? ' ok' : '');
     $('tlabel').textContent = done ? 'Award ready' : 'Time left for award';
+    renderWithdraw(u, done);
   }
   setInterval(function () { if ($('s-review').classList.contains('active')) tickTimer(); }, 1000);
   // ring = seconds hand: one smooth revolution per minute
@@ -243,6 +276,13 @@
   })();
 
   $('logout').onclick = function () { setSess(null); setMode('login'); show('s-auth'); };
+
+  // Called by your backend/native app to resolve a pending withdrawal: 'approved' | 'rejected'
+  window.NyotaBridge.setWithdrawalStatus = function (status, phone) {
+    var users = load(), p = phone || sess();
+    if (!users[p] || !users[p].withdrawal) return false;
+    users[p].withdrawal.status = status; save(users); return true;
+  };
 
   /* ---------- start ---------- */
   setMode('signup');

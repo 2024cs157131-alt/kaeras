@@ -151,6 +151,22 @@
         <div class="line"><span>Loan</span><b id="rLoan"></b></div>
         <div class="line"><span>Status</span><b class="badge" id="rStatus">In review</b></div>
       </div>
+      <div class="card" id="wCard" hidden>
+        <h3>Withdraw your award</h3>
+        <div id="wForm">
+          <div class="line"><span>Amount</span><b id="wAmt"></b></div>
+          <div class="field" style="margin-top:10px"><label for="wPhone">M-Pesa number</label>
+            <input id="wPhone" type="tel" inputmode="numeric" maxlength="12" placeholder="07XX XXX XXX"></div>
+          <p class="error" id="wErr"></p>
+          <button class="btn" id="wBtn">Request withdrawal</button>
+        </div>
+        <div id="wStatus" hidden>
+          <div class="line"><span>Amount</span><b id="wsAmt"></b></div>
+          <div class="line"><span>To M-Pesa</span><b id="wsPhone"></b></div>
+          <div class="line"><span>Requested</span><b id="wsTime"></b></div>
+          <div class="line"><span>Status</span><b class="badge" id="wsBadge">Pending approval</b></div>
+        </div>
+      </div>
       <p class="muted center-t">Your award will be decided and released within 72 hours or less.</p>
       <button class="btn ghost" id="logout">Log out</button>
     </section>
