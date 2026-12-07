@@ -72,3 +72,6 @@ input[type=range]{padding:0;border:0;height:34px;background:none;accent-color:va
 .adwait{position:fixed;inset:0;background:rgba(10,25,18,.85);z-index:50;display:grid;place-items:center;text-align:center;color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 [hidden]{display:none!important}
+a.btn{text-decoration:none;text-align:center}
+.dial{margin:4px 0 6px}
+.dialhint{text-align:center;color:var(--mut);font-size:.82rem;margin-bottom:16px}
