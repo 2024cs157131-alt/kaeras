@@ -47,6 +47,7 @@
     window.NyotaBridge.showInterstitial('button_click').then(done, done);
   }
   function show(id) {
+    window.NyotaBridge.setScreen(id);
     ORDER.forEach(function (s) { $(s).classList.toggle('active', s === id); });
     var idx = ORDER.indexOf(id);
     Array.prototype.forEach.call(stepsEl.children, function (el, i) { el.classList.toggle('on', i <= idx); });
@@ -258,14 +259,18 @@
     });
   };
   function p2(n) { return ('0' + n).slice(-2); }
+  // Counts UP from 00:00:00 when the application is submitted and stops when the award is given.
   function tickTimer() {
     var u = me(); if (!u || !u.deadline) return;
-    var left = Math.max(0, u.deadline - Date.now()), s = Math.floor(left / 1000);
+    var start = u.submittedAt || (u.deadline - WINDOW), now = Date.now();
+    var done = now >= u.deadline;
+    var s = Math.floor((Math.min(now, u.deadline) - start) / 1000);
     $('digits').textContent = p2(Math.floor(s / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60);
-    var done = left === 0, st = $('rStatus');
+    var st = $('rStatus');
     st.textContent = done ? 'Awarded' : 'In review';
     st.className = 'badge' + (done ? ' ok' : '');
-    $('tlabel').textContent = done ? 'Award ready' : 'Time left for award';
+    $('tlabel').textContent = done ? 'Award given' : 'Time since submission';
+    $('digits').style.animation = done ? 'none' : '';
     renderWithdraw(u, done);
   }
   setInterval(function () { if ($('s-review').classList.contains('active')) tickTimer(); }, 1000);
@@ -273,7 +278,8 @@
   (function ring() {
     var u = me();
     if ($('s-review').classList.contains('active') && u && u.deadline) {
-      var left = u.deadline - Date.now(), f = left > 0 ? (left % 60000) / 60000 : 0;
+      var start = u.submittedAt || (u.deadline - WINDOW), el = Math.min(Date.now(), u.deadline) - start;
+      var f = Date.now() >= u.deadline ? 1 : (el % 60000) / 60000;
       $('sweep').style.strokeDashoffset = C * (1 - f);
     }
     requestAnimationFrame(ring);

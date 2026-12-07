@@ -3,6 +3,8 @@
 Static, mobile-first site (HTML/CSS/JS). Host on GitHub Pages and load it in a WebView.
 
 ## Interstitial ad bridge (`bridge.js`)
+Uses the app's existing `window.KPBridge`: calls `KPBridge.showInterstitial(placement)` if the app provides it, otherwise `KPBridge.onPageLoad('button_click:<screen>')` (the hook the PHP pages use), then continues after ~1.2 s or when the app calls `NyotaBridge.onAdResult('closed')`.
+
 Every forward/back button press calls `NyotaBridge.showInterstitial('button_click')` before the next screen.
 
 **Native side – expose one of:**
@@ -17,7 +19,7 @@ webView.evaluateJavascript("NyotaBridge.onAdResult('closed')", null); // or 'fai
 No native bridge, or no reply within 20 s, and the user simply continues.
 
 ## Award window
-Submitting starts a countdown of 72 hours or less (random 1-72 h, stored in `localStorage`); the ring is a seconds hand; at zero the status changes to **Awarded**.
+Submitting starts a countdown of 72 hours or less (random 1-72 h, stored in `localStorage`); the timer counts up from 00:00:00 and stops at the award; the ring is a seconds hand; at zero the status changes to **Awarded**.
 
 ## Withdrawals
 Once **Awarded**, the user can request a withdrawal to an M-Pesa number. It stays **Pending approval** until approved.
