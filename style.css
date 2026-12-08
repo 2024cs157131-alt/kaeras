@@ -57,14 +57,14 @@ input[type=range]{padding:0;border:0;height:34px;background:none;accent-color:va
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;height:300px}
 .confetti i{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(320px) rotate(540deg);opacity:0}}
-.timer{position:relative;width:230px;height:230px;margin:10px auto 22px}
+.timer{position:relative;width:150px;height:150px;margin:4px auto 16px}
 .timer svg{width:100%;height:100%;transform:rotate(-90deg)}
-.timer circle{fill:none;stroke-width:7}
+.timer circle{fill:none;stroke-width:8}
 .track{stroke:rgba(255,255,255,.18)}
 .sweep{stroke:var(--g);stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(92,184,92,.7))}
 @keyframes orbit{to{transform:rotate(360deg)}}
-.digits{position:absolute;top:50%;left:0;right:0;transform:translateY(-58%);text-align:center;font-size:2.3rem;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;animation:pulse 1.6s ease-in-out infinite}
-.tlabel{position:absolute;top:62%;left:0;right:0;text-align:center;font-size:.8rem;color:var(--mut)}
+.digits{position:absolute;top:50%;left:0;right:0;transform:translateY(-58%);text-align:center;font-size:1.45rem;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;animation:pulse 1.6s ease-in-out infinite}
+.tlabel{position:absolute;top:64%;left:0;right:0;text-align:center;font-size:.66rem;color:var(--mut)}
 @keyframes pulse{50%{opacity:.45}}
 .badge{background:#fff4d6;color:#9a6a00;padding:4px 12px;border-radius:20px;animation:pulse 2s infinite}
 .badge.ok{background:#d4f5d4;color:#1b6e2a;animation:none}
