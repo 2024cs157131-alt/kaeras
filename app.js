@@ -217,7 +217,7 @@
   };
 
   /* ---------- in review ---------- */
-  var C = 2 * Math.PI * 52;
+  var C = 100;   // rect uses pathLength=100
   function fillReview() {
     var u = me(); if (!u) return;
     if (u.status === 'in_review' && !u.deadline) { // application made before the timer existed

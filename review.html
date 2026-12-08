@@ -17,7 +17,17 @@
     <section class="screen active" id="s-review">
       <h1>Application in review</h1>
       <div class="timer" aria-label="72 hour award countdown">
-        <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="sweep" id="sweep" cx="60" cy="60" r="52"/></svg>
+        <svg viewBox="0 0 300 84" aria-hidden="true">
+          <defs>
+            <linearGradient id="tg" x1="0" y1="0" x2="300" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#3fd16b"/><stop offset=".35" stop-color="#ffd23f"/>
+              <stop offset=".65" stop-color="#ff6b6b"/><stop offset="1" stop-color="#4dabf7"/>
+            </linearGradient>
+          </defs>
+          <rect class="track" x="4" y="4" width="292" height="76" rx="22" pathLength="100"/>
+          <rect class="sweep" id="sweep" x="4" y="4" width="292" height="76" rx="22" pathLength="100"/>
+          <rect class="comet" x="4" y="4" width="292" height="76" rx="22" pathLength="100"/>
+        </svg>
         <div class="digits" id="digits">00:00:00</div>
         <div class="tlabel" id="tlabel">Time since submission</div>
       </div>
