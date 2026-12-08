@@ -271,6 +271,8 @@
     st.className = 'badge' + (done ? ' ok' : '');
     $('tlabel').textContent = done ? 'Award given' : 'Time since submission';
     $('digits').style.animation = done ? 'none' : '';
+    $('nTitle').textContent = done ? 'Your award is ready!' : 'Check back soon!';
+    $('nText').textContent = done ? 'Request your withdrawal below.' : 'Keep checking for your disbursal.';
     renderWithdraw(u, done);
   }
   setInterval(function () { if (CUR === 's-review') tickTimer(); }, 1000);

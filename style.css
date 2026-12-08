@@ -73,17 +73,20 @@ input[type=range]{padding:0;border:0;height:34px;background:none;accent-color:va
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 [hidden]{display:none!important}
 
-.ussd{margin:2px 0 16px}
-.dial{display:flex;align-items:center;gap:14px;padding:14px 16px;border:3px solid #fff;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1c6b45,#0f2218);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
-.dial:active{transform:scale(.97)}
-.dial-ic{position:relative;flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(#66bb66,#3f9f4a);display:grid;place-items:center}
-.dial-ic::before,.dial-ic::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #66bb66;animation:ripple 2s ease-out infinite}
-.dial-ic::after{animation-delay:1s}
-.dial-ic svg{animation:ring 2s ease-in-out infinite;transform-origin:50% 60%}
-@keyframes ripple{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
-@keyframes ring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-14deg)}75%{transform:rotate(12deg)}85%{transform:rotate(-8deg)}95%{transform:rotate(4deg)}}
-.dial-tx{flex:1;display:flex;flex-direction:column;line-height:1.15}
-.dial-tx small{color:var(--mut);font-size:.78rem}
-.dial-tx b{font-size:1.7rem;letter-spacing:2px}
-.dial-go{flex:none;font-size:.8rem;font-weight:700;color:#0f2218;background:#fff;padding:6px 10px;border-radius:14px}
-.dial-sub{display:flex;justify-content:center;text-align:center;align-items:center;gap:10px;margin-top:8px;color:var(--mut);font-size:.8rem}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.notice{position:relative;border-radius:24px;padding:3px;margin:2px 0 16px;background:conic-gradient(from var(--ang),#3fd16b,#ffd23f,#ff6b6b,#4dabf7,#b66bff,#3fd16b);animation:spinbg 4s linear infinite;box-shadow:0 0 22px rgba(255,210,63,.35)}
+@keyframes spinbg{to{--ang:360deg}}
+.notice-in{border-radius:21px;background:linear-gradient(135deg,#17402e,#0f2218);padding:18px 16px;text-align:center;overflow:hidden;position:relative}
+.notice-in::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{to{left:130%}}
+.bounce{display:flex;justify-content:center;gap:14px;font-size:1.9rem;margin-bottom:6px}
+.bounce i{font-style:normal;display:inline-block;animation:hop 1.2s ease-in-out infinite}
+.bounce i:nth-child(2){animation-delay:.2s}.bounce i:nth-child(3){animation-delay:.4s}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px) scale(1.15)}}
+.notice h3{margin:0 0 4px;font-size:1.35rem;background:linear-gradient(90deg,#3fd16b,#ffd23f,#ff6b6b,#4dabf7,#3fd16b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 3s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.notice p{color:#fff;font-size:.98rem;margin:0}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.dots b{width:9px;height:9px;border-radius:50%;background:#ffd23f;animation:blink 1.2s ease-in-out infinite}
+.dots b:nth-child(2){background:#ff6b6b;animation-delay:.2s}.dots b:nth-child(3){background:#4dabf7;animation-delay:.4s}
+@keyframes blink{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1.3);opacity:1}}
