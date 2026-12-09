@@ -92,3 +92,36 @@ input[type=range]{padding:0;border:0;height:34px;background:none;accent-color:va
 @keyframes lap{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
 .digits{position:absolute;left:0;right:0;top:50%;transform:translateY(-62%);text-align:center;font-size:2rem;font-weight:800;letter-spacing:3px;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(92,184,92,.6);animation:pulse 1.6s ease-in-out infinite}
 .tlabel{position:absolute;left:0;right:0;top:66%;text-align:center;font-size:.68rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+
+/* ---- EMI calculator ---- */
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(#66bb66,#3f9f4a);color:#fff;font-weight:800}
+.lab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.lab label{margin:0}
+.num{width:42%;max-width:150px;text-align:right;padding:8px 12px;font-weight:700;border-radius:12px;border-width:1.5px}
+.seg{display:flex;gap:6px;margin:4px 0}
+.seg button{flex:1;padding:9px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:var(--mut);font-weight:700;cursor:pointer}
+.seg button.on{background:var(--g2);border-color:#fff;color:#fff}
+.hero-card{text-align:center}
+.emi{font-size:2.3rem;font-weight:800;color:var(--g);margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.chart{display:flex;align-items:center;gap:14px;text-align:left}
+.chart svg{flex:none;width:118px;height:118px;transform:rotate(-90deg)}
+.chart circle{fill:none;stroke-width:14}
+.ring-bg{stroke:rgba(255,255,255,.1)}
+.ring-pri{stroke:#5cb85c;transition:stroke-dasharray .6s}
+.ring-int{stroke:#ffb020;transition:stroke-dasharray .6s,stroke-dashoffset .6s}
+.legend{flex:1;font-size:.88rem}
+.legend>div{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.legend>div:last-child{border:0}
+.legend span{color:var(--mut);flex:1}
+.legend b{font-variant-numeric:tabular-nums}
+.d{width:10px;height:10px;border-radius:3px}.d.p{background:#5cb85c}.d.i{background:#ffb020}
+.legend .tot b{color:var(--g)}
+.sched{padding:6px}
+.tw{max-height:340px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{position:sticky;top:0;background:#0f2218;color:var(--mut);font-weight:600}
+tbody tr:nth-child(even){background:rgba(255,255,255,.04)}
+.fine{color:var(--mut);font-size:.78rem;text-align:center;margin:16px 0 0;line-height:1.4}
+#toggle{margin-bottom:14px}
