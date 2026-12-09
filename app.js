@@ -33,6 +33,14 @@
   }
 
   /* ---------- navigation ---------- */
+  // TEST BUILD notice – remove this block (and .testbar in style.css) for the real, functional version
+  (function () {
+    var bar = document.createElement('div');
+    bar.className = 'testbar';
+    bar.textContent = 'TEST VERSION – demo only, not a real loan service and not affiliated with any government fund';
+    var app = document.querySelector('.app'); if (app) app.insertBefore(bar, app.firstChild);
+  })();
+
   var busy = false;
   function goto(id) { window.location.href = PAGES[id]; }
   // go(): show an interstitial (via the WebView bridge) then open the next page
