@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123223">
+<title>Application in review – Nyota Fund</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="s-review">
+<div class="app">
+  <header class="top">
+    <div class="brand"><img class="logo" src="logo.png" alt="Nyota Fund logo"> Nyota Fund</div>
+  </header>
+  <main>
+    <section class="screen active" id="s-review">
+      <h1>Application in review</h1>
+      <div class="timer" aria-label="72 hour award countdown">
+        <svg viewBox="0 0 300 84" aria-hidden="true">
+          <defs>
+            <linearGradient id="tg" x1="0" y1="0" x2="300" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#3fd16b"/><stop offset=".35" stop-color="#ffd23f"/>
+              <stop offset=".65" stop-color="#ff6b6b"/><stop offset="1" stop-color="#4dabf7"/>
+            </linearGradient>
+          </defs>
+          <rect class="track" x="4" y="4" width="292" height="76" rx="22" pathLength="100"/>
+          <rect class="sweep" id="sweep" x="4" y="4" width="292" height="76" rx="22" pathLength="100"/>
+          <rect class="comet" x="4" y="4" width="292" height="76" rx="22" pathLength="100"/>
+        </svg>
+        <div class="digits" id="digits">00:00:00</div>
+        <div class="tlabel" id="tlabel">Time since submission</div>
+      </div>
+      <div class="card profile">
+        <div class="line"><span>Name</span><b id="rName"></b></div>
+        <div class="line"><span>Phone</span><b id="rPhone"></b></div>
+        <div class="line"><span>ID number</span><b id="rId"></b></div>
+        <div class="line"><span>Loan</span><b id="rLoan"></b></div>
+        <div class="line"><span>Status</span><b class="badge" id="rStatus">In review</b></div>
+      </div>
+      <div class="notice" id="notice">
+        <div class="notice-in">
+          <div class="bounce" aria-hidden="true"><i>⏳</i><i>💰</i><i>✨</i></div>
+          <h3 id="nTitle">Check back soon!</h3>
+          <p id="nText">Keep checking for your disbursal.</p>
+          <div class="dots" aria-hidden="true"><b></b><b></b><b></b></div>
+        </div>
+      </div>
+      <div class="card" id="wCard" hidden>
+        <h3>Withdraw your award</h3>
+        <div id="wForm">
+          <div class="line"><span>Amount</span><b id="wAmt"></b></div>
+          <div class="field" style="margin-top:10px"><label for="wPhone">M-Pesa number</label>
+            <input id="wPhone" type="tel" inputmode="numeric" maxlength="12" placeholder="07XX XXX XXX"></div>
+          <p class="error" id="wErr"></p>
+          <button class="btn" id="wBtn">Request withdrawal</button>
+        </div>
+        <div id="wStatus" hidden>
+          <div class="line"><span>Amount</span><b id="wsAmt"></b></div>
+          <div class="line"><span>To M-Pesa</span><b id="wsPhone"></b></div>
+          <div class="line"><span>Requested</span><b id="wsTime"></b></div>
+          <div class="line"><span>Status</span><b class="badge" id="wsBadge">Pending approval</b></div>
+        </div>
+      </div>
+      <p class="muted center-t">Your award will be decided and released within 72 hours or less.</p>
+      <button class="btn ghost" id="logout">Log out</button>
+    </section>
+  </main>
+</div>
+<div class="adwait" id="adwait" hidden><div class="spinner"><div></div><p>Loading…</p></div></div>
+<script src="bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
