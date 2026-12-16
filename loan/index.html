@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123223">
+<title>Nyota Fund</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="s-auth">
+<div class="app">
+  <header class="top">
+    <div class="brand"><img class="logo" src="logo.png" alt="Nyota Fund logo"> Nyota Fund</div>
+  </header>
+  <main>
+    <section class="screen active" id="s-auth">
+      <img class="hero" src="logo.png" alt="Nyota Fund"><h1 id="authTitle">Create your account</h1>
+      <p class="muted">Kuza, Imarisha, Endeza Vijana! Get a loan of KSh 10,000 – 50,000.</p>
+      <form id="authForm" novalidate>
+        <div class="field signup-only"><label for="name">Full name</label>
+          <input id="name" autocomplete="name" placeholder="e.g. Jane Wanjiru Mwangi"></div>
+        <div class="field"><label for="phone">Phone number</label>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX" maxlength="12"></div>
+        <div class="field signup-only"><label for="idno">National ID number</label>
+          <input id="idno" inputmode="numeric" placeholder="e.g. 12345678" maxlength="8"></div>
+        <div class="field"><label for="pass">Password</label>
+          <input id="pass" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+        <p class="error" id="authErr"></p>
+        <button class="btn" id="authBtn">Sign up</button>
+      </form>
+      <p class="switch"><span id="authSwitchText">Already have an account?</span> <a href="#" id="authSwitch">Log in</a></p>
+    </section>
+  </main>
+</div>
+<div class="adwait" id="adwait" hidden><div class="spinner"><div></div><p>Loading…</p></div></div>
+<script src="bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
