@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1a15">
+<title>CRB guide: Get your credit report</title>
+<style>*{box-sizing:border-box;margin:0}
+body{background:#0f1a15;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#9fe3bf}
+
+main{max-width:460px;margin:0 auto;padding:14px 16px 32px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:.9rem}
+.top a{text-decoration:none;font-weight:600}
+.prog{color:#9fe3bf;font-weight:600}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3fd16b,#ffd23f)}
+h1{font-size:1.5rem;margin-bottom:12px}
+.card{background:linear-gradient(135deg,#1e4438,#16352b);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+ol,ul{padding-left:20px;line-height:1.5;color:#e6f5ec}
+li{margin-bottom:9px}
+.nav{display:flex;gap:10px;margin-top:6px}
+.nav a{flex:1;text-align:center;padding:14px;border-radius:30px;font-weight:700;text-decoration:none}
+.back{background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff}
+.next{background:#e6fbef;color:#0a3d2a}
+.src{font-size:.78rem;color:#a9c7b8;line-height:1.5;margin-top:8px;word-break:break-word}
+.disc{font-size:.8rem;color:#a9c7b8;line-height:1.5;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../" >Loan tools</a><span class="prog">Step 1 of 5</span></div>
+  <div class="bar"><i style="width:20%"></i></div>
+  <div class="card">
+    <h1>Get your credit report</h1>
+    <ol><li>Each licensed bureau gives one free report a year, so check all three.</li><li><b>Metropol:</b> dial <b>*433#</b>.</li><li><b>TransUnion:</b> send an SMS to <b>21272</b>.</li><li><b>Creditinfo:</b> request online at ke.creditinfo.com.</li><li>Note every lender and amount listed. Lenders can report to any of the three, so the same debt may appear on more than one.</li></ol>
+    <p class="src">Sources: <a href="https://businessradar.co.ke/crb-kenya/" rel="noopener">businessradar.co.ke</a> · <a href="https://businesstoday.co.ke/how-to-clear-your-name-on-crb/" rel="noopener">businesstoday.co.ke</a></p>
+  </div>
+  <div class="nav">
+    <a class="back" href="index.html">← Back</a>
+    <a class="next" href="2-know-listing.html" data-ad="crb-1">Next step →</a>
+  </div>
+  <p class="disc">General information only, not legal or financial advice. Confirm current procedures with your lender, the bureau, or the Central Bank of Kenya.</p>
+</main>
+<script src="../bridge.js"></script>
+<script>
+  // Ad hook when moving to the next page (and on Finish).
+  document.querySelectorAll('a[data-ad]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!window.NyotaBridge) return;
+      e.preventDefault(); var href = a.getAttribute('href');
+      window.NyotaBridge.showInterstitial('button_click').then(function () { location.href = href; }, function () { location.href = href; });
+    });
+  });
+</script>
+</body>
+</html>

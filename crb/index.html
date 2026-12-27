@@ -5,58 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1a15">
 <title>CRB clearance guide</title>
-<style>
-*{box-sizing:border-box;margin:0}
-body{background:#0f1a15;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-main{max-width:460px;margin:0 auto;padding:18px 16px 36px}
-.back{color:#9fe3bf;text-decoration:none;font-weight:600;font-size:.95rem;display:inline-block;margin-bottom:14px}
-h1{font-size:1.6rem;margin-bottom:6px}
-.lead{color:#c3dfd0;line-height:1.5;margin-bottom:18px}
-.card{background:linear-gradient(135deg,#1e4438,#16352b);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
-h2{font-size:1.1rem;color:#9fe3bf;margin-bottom:10px}
-ol{padding-left:20px;line-height:1.5;color:#e6f5ec}
-li{margin-bottom:8px}
-ul{padding-left:20px;line-height:1.5;color:#e6f5ec}
+<style>*{box-sizing:border-box;margin:0}
+body{background:#0f1a15;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:#9fe3bf}
-.note{font-size:.82rem;color:#a9c7b8;line-height:1.5;margin-top:6px}
+
+main{max-width:460px;margin:0 auto;padding:14px 16px 32px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:.9rem}
+.top a{text-decoration:none;font-weight:600}
+.prog{color:#9fe3bf;font-weight:600}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3fd16b,#ffd23f)}
+h1{font-size:1.5rem;margin-bottom:12px}
+.card{background:linear-gradient(135deg,#1e4438,#16352b);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+ol,ul{padding-left:20px;line-height:1.5;color:#e6f5ec}
+li{margin-bottom:9px}
+.nav{display:flex;gap:10px;margin-top:6px}
+.nav a{flex:1;text-align:center;padding:14px;border-radius:30px;font-weight:700;text-decoration:none}
+.back{background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff}
+.next{background:#e6fbef;color:#0a3d2a}
+.src{font-size:.78rem;color:#a9c7b8;line-height:1.5;margin-top:8px;word-break:break-word}
+.disc{font-size:.8rem;color:#a9c7b8;line-height:1.5;margin-top:16px}
+
+.item{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1e4438,#16352b);border-radius:18px;padding:16px;margin-bottom:12px;color:#fff;text-decoration:none;font-weight:600}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:#e6fbef;color:#0a3d2a;display:grid;place-items:center;font-weight:800}
+.go{margin-left:auto;color:#9fe3bf;font-size:1.2rem}
+.lead{color:#c3dfd0;line-height:1.5;margin-bottom:16px}
 </style>
 </head>
 <body>
 <main>
-  <a class="back" href="../">← All loan tools</a>
+  <div class="top"><a href="../">← Loan tools</a><span class="prog">5 steps</span></div>
   <h1>CRB clearance guide</h1>
-  <p class="lead">A general guide to what a Credit Reference Bureau (CRB) listing means and how people usually clear one. It is information only, not legal or financial advice.</p>
-
-  <div class="card">
-    <h2>What a CRB listing is</h2>
-    <p class="lead" style="margin:0">Kenyan lenders share repayment records with licensed Credit Reference Bureaus. A listing usually appears after a loan falls into arrears. It can make it harder to borrow until the record is updated.</p>
-  </div>
-
-  <div class="card">
-    <h2>Steps to clear a listing</h2>
-    <ol>
-      <li><b>Get your report.</b> Check what each licensed CRB shows for your ID or passport number, so you know which lender listed you and for how much.</li>
-      <li><b>Contact that lender.</b> Ask for the exact balance and whether they want a full settlement or a repayment plan.</li>
-      <li><b>Settle or agree a plan.</b> Pay in full, or agree a written schedule and keep to it.</li>
-      <li><b>Ask for confirmation.</b> Request a written statement or clearance letter once the balance is cleared.</li>
-      <li><b>Check the update.</b> Lenders report to CRBs on their own cycle, so check your report again after a few weeks and ask the lender to fix any error.</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2>If the listing is wrong</h2>
-    <ul>
-      <li>Ask the lender that reported the entry to check and correct it in writing.</li>
-      <li>If that does not work, you can lodge a dispute with the CRB that holds the record.</li>
-      <li>Keep copies of payments and letters you send or receive.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>Where to check the rules</h2>
-    <p class="lead" style="margin:0">The Central Bank of Kenya supervises CRBs and lenders. Confirm current procedures and timeframes with your lender, your CRB, or the <a href="https://www.centralbank.go.ke" rel="noopener">Central Bank of Kenya</a>.</p>
-    <p class="note">This page is a general guide. It does not check any person's record and does not show anyone's status.</p>
-  </div>
+  <p class="lead">Kenya has three licensed credit reference bureaus: TransUnion Kenya, Metropol and Creditinfo. This guide covers checking your report, understanding a listing, clearing it, and disputing errors.</p>
+  <a class="item" href="1-get-report.html"><span class="n">1</span><span>Get your credit report</span><span class="go">→</span></a><a class="item" href="2-know-listing.html"><span class="n">2</span><span>Understand the listing</span><span class="go">→</span></a><a class="item" href="3-settle.html"><span class="n">3</span><span>Settle or agree a plan</span><span class="go">→</span></a><a class="item" href="4-dispute.html"><span class="n">4</span><span>Dispute a wrong entry</span><span class="go">→</span></a><a class="item" href="5-escalate.html"><span class="n">5</span><span>Escalate if it is not fixed</span><span class="go">→</span></a>
+  <p class="disc">General information only, not legal or financial advice. It does not check anyone's record.</p>
 </main>
 </body>
 </html>
